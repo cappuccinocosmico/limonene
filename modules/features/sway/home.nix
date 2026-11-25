@@ -1,5 +1,10 @@
-{ inputs, ... }: {
-  flake.modules.homeManager.sway = { lib, pkgs, config, ... }: let
+{inputs, ...}: {
+  flake.modules.homeManager.sway = {
+    lib,
+    pkgs,
+    config,
+    ...
+  }: let
     # Wraps a swayidle action so it is skipped while a game streaming session
     # is active. Steam Remote Play and Moonlight/Sunshine stream the
     # *composited* output, and sway stops compositing while an output is
@@ -82,6 +87,8 @@
 
       programs.waybar = {
         enable = true;
+        # waybar from nicole's Waybar fork: pulseaudio module gained {volume_db}
+        package = inputs.waybar-fork.packages.${pkgs.stdenv.hostPlatform.system}.waybar;
         systemd.enable = true;
       };
 
@@ -98,7 +105,8 @@
       };
 
       services.swayidle = {
-        enable = !config.limonene.machineBehaviors.disableSleep.enable
+        enable =
+          !config.limonene.machineBehaviors.disableSleep.enable
           || config.limonene.machineBehaviors.turnOffDisplay.enable;
         timeouts =
           (lib.optionals config.limonene.machineBehaviors.turnOffDisplay.enable [
@@ -125,10 +133,10 @@
       systemd.user.targets.sway-session = {
         Unit = {
           Description = "sway compositor session";
-          Documentation = [ "man:systemd.special(7)" ];
-          BindsTo = [ "graphical-session.target" ];
-          Wants = [ "graphical-session-pre.target" ];
-          After = [ "graphical-session-pre.target" ];
+          Documentation = ["man:systemd.special(7)"];
+          BindsTo = ["graphical-session.target"];
+          Wants = ["graphical-session-pre.target"];
+          After = ["graphical-session-pre.target"];
         };
       };
     };

@@ -7,7 +7,7 @@
       mcp-nixos
 
       # JavaScript/TypeScript
-      tailwindcss
+      tailwindcss_4
       pnpm
       bun
 

@@ -13,8 +13,23 @@
       inputs.self.modules.nixos.users-nicole
       inputs.self.modules.nixos.sway
       inputs.self.modules.nixos.gaming
+      inputs.self.modules.nixos.audio-multi-output
       inputs.self.modules.nixos.display-greetd
       inputs.hardware.nixosModules.framework-16-amd-ai-300-series
+      inputs.self.modules.nixos.ollama
+      # inputs.fortress.nixosModules.applier
+      {
+        # The fortress package takes `crane` as an argument; the host
+        # keeps limonene's nixpkgs, so supply just that overlay.
+        nixpkgs.overlays = [
+          (final: prev: {crane = inputs.fortress.inputs.crane;})
+        ];
+        # fortress.applier.enable = true;
+        # Local ingress listeners; firewall is a host fact (system-manager
+        # evaluates networking.* but cannot apply it).
+        networking.firewall.interfaces.wlp191s0.allowedTCPPorts = [80 443];
+        # END LLM GENERATED CODE CHANGE
+      }
       # inputs.hardware.nixosModules.common-cpu-amd
       # inputs.hardware.nixosModules.common-cpu-amd-pstate
       # inputs.hardware.nixosModules.common-gpu-amd

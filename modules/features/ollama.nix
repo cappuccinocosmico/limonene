@@ -4,8 +4,8 @@
       enable = true;
       host = "0.0.0.0";
       # package = pkgs.unstable.ollama-rocm;
-      package =
-        inputs.nixpkgs-ollama.legacyPackages.${pkgs.system}.ollama-rocm;
+      package = pkgs.unstable.ollama-rocm;
+      # inputs.nixpkgs-ollama.legacyPackages.${pkgs.system}.ollama-rocm;
     };
 
     # services.ollama.rocmOverrideGfx can be set per-machine if ROCm doesn't

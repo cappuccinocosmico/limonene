@@ -131,6 +131,10 @@
             });
       };
       extraConfig = ''
+        input "9494:303:Cooler_Master_Technology_Inc._MM710_Gaming_Mouse" {
+          accel_profile flat
+          pointer_accel -0.6
+        }
         input "1267:13037:ELAN0130:00_04F3:32ED_Touchpad" {
           dwt enabled
           tap enabled
@@ -148,6 +152,7 @@
         exec ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
         exec ${keyring-init}/bin/keyring-init
         exec mako
+        exec blueman-applet
         exec random-wallpaper
 
         exec_always ${pkgs.writeShellScript "check-4k-display" ''
@@ -244,10 +249,14 @@
         };
 
         pulseaudio = {
-          format = "{volume}% {icon}";
+          format = "{volume_db:.1f} dB {icon}";
           "format-muted" = "🔇";
+          "tooltip-format" = "{desc} — {volume}% ({volume_db:.2f} dB)";
           "format-icons" = {default = ["󰕿" "󰖀" "󰕾"];};
           "ignored-sinks" = ["Easy Effects Sink"];
+          # Each output keeps its own sink volume; open the mixer to trim or
+          # mute individual devices (e.g. the speakers) independently.
+          "on-click" = "pwvucontrol";
         };
 
         mpd = {

@@ -7,6 +7,10 @@
 
     services.flatpak.enable = true;
 
+    # Graphical Bluetooth manager + tray applet (bluetoothctl comes from
+    # hardware.bluetooth's bluez package).
+    services.blueman.enable = true;
+
     xdg.portal = {
       enable = true;
       wlr = {

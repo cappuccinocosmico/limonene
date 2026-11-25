@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  # amon-sul — first cococoir ("fortress") box on real hardware.
+  # amon-sul — first fortress box on real hardware.
   #
   # Split per ADR-037: THIS machine flake owns HARDWARE ONLY (boot, disks,
   # network, users, the btrfs mount). The fortress APP config (services,
@@ -13,15 +13,17 @@
   # closure and re-couple the two lifecycles (ADR-035). The fortress
   # surface of this machine is the single line `fortress.applier.enable`.
   #
-  # `pkgs`/`lib` still come from cococoir's nixpkgs (the box's current OS
+  # BEGIN LLM GENERATED CODE CHANGE
+  # `pkgs`/`lib` still come from fortress's nixpkgs (the box's current OS
   # generation) so this cutover changes the fortress surface and nothing
   # else. Moving the machine onto limonene's own nixpkgs is a separate,
   # independent step.
-  flake.nixosConfigurations.amon-sul = inputs.cococoir.inputs.nixpkgs.lib.nixosSystem {
-    pkgs = inputs.cococoir.lib.mkPkgs "x86_64-linux";
+  flake.nixosConfigurations.amon-sul = inputs.fortress.inputs.nixpkgs.lib.nixosSystem {
+    pkgs = inputs.fortress.lib.mkPkgs "x86_64-linux";
     specialArgs = {inherit inputs;};
     modules = [
-      inputs.cococoir.nixosModules.applier
+      inputs.fortress.nixosModules.applier
+      # END LLM GENERATED CODE CHANGE
       ../../hardware/amon-sul.nix
       ({
         config,

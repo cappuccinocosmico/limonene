@@ -63,11 +63,14 @@
     };
     environment.systemPackages = with pkgs; [
       (import ../../helpers/regular-linux-shell.nix {inherit pkgs;})
+      qpwgraph
       sshpass
       libclang
       pkg-config
       openssl
       brightnessctl
+      # same waybar programs.waybar runs (from nicole's fork, {volume_db})
+      inputs.waybar-fork.packages.${pkgs.stdenv.hostPlatform.system}.waybar
       fwupd
       stress
       phoronix-test-suite
@@ -78,7 +81,7 @@
       python314
       postgresql_17
       nix-ld
-      heroic
+      unstable.heroic
       feather
       devenv
       gnome-disk-utility

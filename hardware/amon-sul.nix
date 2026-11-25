@@ -28,7 +28,9 @@
   networking.useDHCP = lib.mkDefault true;
 
   # No `nixpkgs.hostPlatform` here: the machine module sets
-  # `nixpkgs.pkgs` (cococoir.lib.mkPkgs), and nixpkgs forbids setting
+  # BEGIN LLM GENERATED CODE CHANGE
+  # `nixpkgs.pkgs` (fortress.lib.mkPkgs), and nixpkgs forbids setting
   # hostPlatform alongside pkgs.
+  # END LLM GENERATED CODE CHANGE
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
