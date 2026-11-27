@@ -4,31 +4,44 @@
   # once, while keeping an independent volume per device. Mute the outputs you
   # don't want to hear (e.g. the speakers) and leave the rest alone.
   #
-  # This is deliberately *not* a combined sink and does not use the
-  # PulseAudio interface: a small reconciler re-derives the links from the
-  # native PipeWire graph, like a patchbay that re-plugs itself. That makes
-  # unplugging/replugging headsets safe.
+  # This is pure configuration: PipeWire's built-in combine-stream module owns
+  # the virtual sink and its member streams, so there is no daemon, no polling,
+  # and no bookkeeping process. The module re-evaluates its match rules as
+  # devices are hotplugged, so unplugging/replugging headsets is safe.
   #
-  # Select "All Outputs" to play through every hardware output; each receiving
-  # device keeps its own volume slider, and the "All Outputs" slider acts as a
-  # master. Selecting any specific output instead is normal, exclusive routing.
-  #
-  # The daemon also owns the "All Outputs" sink itself: PipeWire does not merge
-  # `context.objects` from config drop-ins, so creating it here is both simpler
-  # and self-healing across PipeWire restarts.
-  flake.modules.nixos.audio-multi-output = {pkgs, ...}: let
-    fanout = pkgs.writers.writePython3Bin "audio-fanout" {doCheck = false;} (builtins.readFile ./fanout.py);
-  in {
-    systemd.user.services.audio-fanout = {
-      description = "Fan the default output out to every hardware output";
-      wantedBy = ["default.target"];
-      after = ["pipewire.service" "wireplumber.service"];
-      path = [pkgs.pipewire];
-      serviceConfig = {
-        ExecStart = "${fanout}/bin/audio-fanout";
-        Restart = "always";
-        RestartSec = 2;
-      };
+  # Select "All Outputs" to play through every hardware output; its slider is
+  # the master and each member keeps its own volume/mute. Selecting a specific
+  # output is ordinary exclusive routing — the combine sink receives nothing.
+  flake.modules.nixos.audio-multi-output = _: {
+    services.pipewire.extraConfig.pipewire."10-all-outputs" = {
+      "context.modules" = [
+        {
+          name = "libpipewire-module-combine-stream";
+          args = {
+            "combine.mode" = "sink";
+            "node.name" = "all_outputs";
+            "node.description" = "All Outputs";
+            "combine.latency-compensate" = false;
+            "combine.props" = {
+              "audio.position" = ["FL" "FR"];
+            };
+            "stream.props" = {};
+            "stream.rules" = [
+              {
+                matches = [
+                  {
+                    "media.class" = "Audio/Sink";
+                    # Real hardware outputs only. Virtual sinks (Easy Effects,
+                    # All Outputs itself, Steam/Sunshine, ...) don't match.
+                    "node.name" = "~(alsa_output|bluez_output)[.].*";
+                  }
+                ];
+                "actions.create-stream" = {};
+              }
+            ];
+          };
+        }
+      ];
     };
   };
 }

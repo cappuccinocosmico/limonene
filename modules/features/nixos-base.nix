@@ -25,7 +25,9 @@
 
     nix.gc = {
       automatic = true;
-      dates = "weekly";
+      # Not Monday 00:00: a ~1.5 GiB / 16 GiB-IO GC run under an active desktop
+      # session tripped systemd-oomd on this 7 GiB machine.
+      dates = "Sun 03:00";
       options = "--delete-older-than 7d";
     };
 
@@ -71,7 +73,6 @@
       brightnessctl
       # same waybar programs.waybar runs (from nicole's fork, {volume_db})
       inputs.waybar-fork.packages.${pkgs.stdenv.hostPlatform.system}.waybar
-      fwupd
       stress
       phoronix-test-suite
       lutris
@@ -134,7 +135,7 @@
     # #161/#203). If you're reading this a year+ later, try re-enabling it;
     # the upstream fix is expected to land eventually.
     # mkForce because the framework-16 hardware module enables it.
-    services.fwupd.enable = lib.mkForce false;
+    services.fwupd.enable = true;
     # services.mainsail.enable = true;
     # services.moonraker.enable = true;
 
@@ -203,9 +204,13 @@
     security.rtkit.enable = true;
     services.pipewire = {
       enable = true;
+      # 1.6.6 crashes (SIGBUS in spa_alsa_write) when a USB audio card is
+      # hot-unplugged; keep pipewire/wireplumber matched from unstable.
+      package = pkgs.unstable.pipewire;
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
+      wireplumber.package = pkgs.unstable.wireplumber;
     };
 
     programs.fish.enable = true;

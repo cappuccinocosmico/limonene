@@ -87,8 +87,7 @@
           {command = "swaymsg 'workspace 1; exec kitty --single-instance'";}
           {command = "swaymsg 'workspace 5; exec firefox'";}
           {command = "swaymsg 'workspace 8; exec easyeffects'";}
-          {command = "swaymsg 'workspace 8; exec slack'";}
-          {command = "swaymsg 'workspace 9; exec element-desktop'";}
+          {command = "swaymsg 'workspace 9; exec fractal'";}
           {command = "swaymsg 'workspace 9; exec thunderbird'";}
           {command = "swaymsg 'workspace 10; exec signal-desktop'";}
           {command = "swaymsg 'workspace 10; exec vlc'";}
@@ -112,6 +111,8 @@
               "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-";
               "${mod}+equal" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ --limit 1.0";
               "${mod}+minus" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-";
+              # Slack runs in Firefox now (see startup above); no Electron app.
+              "${mod}+Shift+s" = "exec firefox --new-window https://app.slack.com/client";
               "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
               "XF86MonBrightnessDown" = "exec brightnessctl -n 1 set 5%-";
               "XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
@@ -190,6 +191,7 @@
             "class<Element Desktop>" = "󰘨";
             "class<Element>" = "󰘨";
             "class<element>" = "󰘨";
+            "class<fractal>" = "󰘨";
             "class<electron>" = "󰘨";
             "class<minecraft>" = "󰍳";
             "class<java>" = "󰍳";

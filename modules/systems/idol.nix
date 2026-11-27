@@ -43,12 +43,31 @@
 
         networking.hostName = "idol";
 
-        systemd.oomd = {
-          enableRootSlice = true;
-          enableUserSlices = true;
+        systemd = {
+          oomd = {
+            enableRootSlice = true;
+            enableUserSlices = true;
+            # Global oomd default (see oomd.conf(5)); slices without their own
+            # duration inherit this. 30s was too eager on a 7 GiB machine.
+            settings.OOM.DefaultMemoryPressureDurationSec = "60s";
+          };
+          # Only kill the session after sustained, near-total pressure. With
+          # the default 80%/30s, a weekly nix-gc spike was enough to take out
+          # the whole desktop session (see journal 2026-11-23 00:06).
+          slices."user".sliceConfig.ManagedOOMMemoryPressureLimit = "90%";
         };
-        zramSwap.enable = true;
-        boot.kernel.sysctl."vm.swappiness" = 10;
+        # 7 GiB of RAM: let zram hold as much anonymous memory as it can
+        # (zstd, ~3-4:1) instead of spilling to the LUKS disk swap early.
+        zramSwap = {
+          enable = true;
+          memoryPercent = 100;
+        };
+        # zram is RAM-backed, so swapping is cheap and evicting page cache is
+        # not; page-cluster 0 avoids useless read-around on zram.
+        boot.kernel.sysctl = {
+          "vm.swappiness" = 150;
+          "vm.page-cluster" = 0;
+        };
 
         boot.initrd.luks.devices."luks-099e44df-0372-4808-bf9a-74f2dba56f71".device = "/dev/disk/by-uuid/099e44df-0372-4808-bf9a-74f2dba56f71";
       }

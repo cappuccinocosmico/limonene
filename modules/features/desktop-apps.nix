@@ -60,11 +60,9 @@
       ungoogled-chromium
       tor-browser
       nicotine-plus
-      vscodium-fhs
       nautilus
       # Audio
       vlc
-      easyeffects
       mpv
       # Recording
       obs-studio
