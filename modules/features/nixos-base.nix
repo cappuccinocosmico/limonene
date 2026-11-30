@@ -100,10 +100,12 @@
     ];
     services.i2pd = {
       enable = true;
-      bandwidth = 4096; # increase bandwidth limit to 4Mb/s instead of 32kb/s
-      proto.httpProxy.enable = true;
-      proto.http.enable = true;
-      proto.socksProxy.enable = true;
+      settings = {
+        bandwidth = 4096; # increase bandwidth limit to 4Mb/s instead of 32kb/s
+        # proto.httpProxy.enable = true;
+        # proto.http.enable = true;
+        # proto.socksProxy.enable = true;
+      };
     };
 
     boot.binfmt.emulatedSystems = ["aarch64-linux"];

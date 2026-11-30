@@ -1,9 +1,6 @@
 {pkgs, ...}: let
   # Cypress dependencies for GUI testing
   cypressDeps = with pkgs; [
-    # libgtk2.0-0t64
-    gtk2
-
     # libgtk-3-0t64
     gtk3
 
