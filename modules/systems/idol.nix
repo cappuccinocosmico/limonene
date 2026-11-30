@@ -14,6 +14,7 @@
       inputs.self.modules.nixos.sway
       inputs.self.modules.nixos.gaming
       inputs.self.modules.nixos.audio-multi-output
+      inputs.self.modules.nixos.audio-soft-mixer
       inputs.self.modules.nixos.display-greetd
       inputs.hardware.nixosModules.framework-16-amd-ai-300-series
       inputs.self.modules.nixos.ollama
