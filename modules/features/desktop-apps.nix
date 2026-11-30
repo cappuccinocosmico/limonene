@@ -56,7 +56,7 @@
       # ----------
       # Experiments
       transmission_4-gtk
-      zotero
+      # zotero
       ungoogled-chromium
       tor-browser
       nicotine-plus

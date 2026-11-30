@@ -5,13 +5,13 @@
 
   inputs = {
     nixpkgs = {
-      url = "github:nixos/nixpkgs/nixos-26.05";
+      url = "github:nixos/nixpkgs/nixos-26.11";
     };
     # Waybar built from ~/Documents/forks/Waybar (branch feat/display-volume-as-db),
     # which adds the {volume_db} format token to the pulseaudio module so the bar can
     # show the level in dB. Temporary: drop once it lands upstream + in nixpkgs.
     # Path input, so that directory must exist wherever this flake is evaluated.
-    waybar-fork.url = "path:/home/nicole/Documents/forks/Waybar";
+    waybar-fork.url = "github:cappuccinocosmico/Waybar/feat/display-volume-as-db";
 
     nixpkgs-unstable = {
       url = "github:nixos/nixpkgs/nixos-unstable";
