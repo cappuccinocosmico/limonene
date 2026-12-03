@@ -54,16 +54,18 @@
     # Generates the fish shell exports for all listed secrets.
     programs.fish.interactiveShellInit = lib.concatStringsSep "\n" (map mkFishInit secretEnvVars);
 
-    # Since new OSS models are coming out so frequently I am going to switch over to a regular install for this.
-    home.sessionPath = [
-      "${config.home.homeDirectory}/.opencode/bin"
-    ];
+    programs.opencode = {
+      enable = true;
+      package = pkgs.unstable.opencode;
 
-    # Config is generated so plugin entries can point straight at their
-    # read-only nix store paths (no registry access or install into ~/.cache).
-    xdg.configFile = {
-      "opencode/opencode.jsonc".text = builtins.toJSON {
-        "$schema" = "https://opencode.ai/config.json";
+      # OpenCode ships with its own JSON schemas; let the module validate both
+      # generated config files at build time.
+      validateFiles = {
+        config = true;
+        cli = true;
+      };
+
+      settings = {
         providers.ollama = {
           settings.baseURL = "http://vermissian:11434/v1";
           models.bonsai-2-64k = {
@@ -74,11 +76,13 @@
             };
           };
         };
+
+        # Absolute store paths, so OpenCode never hits the npm registry.
         plugins = map pluginPath pluginNames;
       };
 
-      "opencode/cli.json".text = builtins.toJSON ({
-          "$schema" = "https://opencode.ai/v2/cli.json";
+      cli =
+        {
           theme.name = "vercel";
           diffs.wrap = "word";
           session = {
@@ -91,7 +95,7 @@
         }
         // lib.optionalAttrs (tuiPluginNames != []) {
           plugins = map pluginPath tuiPluginNames;
-        });
+        };
     };
   };
 }

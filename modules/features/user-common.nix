@@ -24,6 +24,7 @@
 
     imports = with inputs.self.modules.homeManager; [
       shells
+      opencode
       cliTools
       languages
       kitty

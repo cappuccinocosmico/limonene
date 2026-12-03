@@ -31,7 +31,6 @@
       limonene.defaultShell = pkgs.nushell;
       imports = [
         inputs.self.modules.homeManager.userCommon
-        inputs.self.modules.homeManager.opencode
       ];
 
       home.packages = with pkgs; [
