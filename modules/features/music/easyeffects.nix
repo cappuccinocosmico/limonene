@@ -1,5 +1,9 @@
-{ inputs, ... }: {
-  flake.modules.homeManager.easyeffects = { lib, pkgs, ... }: let
+{inputs, ...}: {
+  flake.modules.homeManager.easyeffects = {
+    lib,
+    pkgs,
+    ...
+  }: let
     outputPreset = file: (builtins.fromJSON (builtins.readFile file)).output;
 
     # EasyEffects identifies an autoload profile by the sink's node name and
@@ -48,20 +52,18 @@
     # analog output cannot tell different headphones apart, so switch those
     # presets manually.
     xdg.dataFile = {
-      "easyeffects/autoload/output/alsa_output.pci-0000_c1_00.6.HiFi__Speaker__sink:Speaker.json".source =
-        autoloadProfile {
-          device = "alsa_output.pci-0000_c1_00.6.HiFi__Speaker__sink";
-          description = "Ryzen HD Audio Controller Speaker";
-          profile = "Speaker";
-          preset = "No Eq";
-        };
-      "easyeffects/autoload/output/alsa_output.usb-Framework_Audio_Expansion_Card-00.analog-stereo:Analog Output.json".source =
-        autoloadProfile {
-          device = "alsa_output.usb-Framework_Audio_Expansion_Card-00.analog-stereo";
-          description = "Audio Expansion Card Analog Stereo";
-          profile = "Analog Output";
-          preset = "Hifiman Aryas";
-        };
+      "easyeffects/autoload/output/alsa_output.pci-0000_c1_00.6.HiFi__Speaker__sink:Speaker.json".source = autoloadProfile {
+        device = "alsa_output.pci-0000_c1_00.6.HiFi__Speaker__sink";
+        description = "Ryzen HD Audio Controller Speaker";
+        profile = "Speaker";
+        preset = "No Eq";
+      };
+      "easyeffects/autoload/output/alsa_output.usb-Framework_Audio_Expansion_Card-00.analog-stereo:Analog Output.json".source = autoloadProfile {
+        device = "alsa_output.usb-Framework_Audio_Expansion_Card-00.analog-stereo";
+        description = "Audio Expansion Card Analog Stereo";
+        profile = "Analog Output";
+        preset = "HD560S";
+      };
     };
 
     # EasyEffects treats a PipeWire core error (e.g. "unknown resource" while

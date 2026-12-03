@@ -15,7 +15,7 @@
             "balance": 0.0,
             "bypass": false,
             "decramp": "Off",
-            "input-gain": -26.1,
+            "input-gain": -6.1,
             "left": {
                 "band0": {
                     "frequency": 20.0,
@@ -176,7 +176,7 @@
             "link-to-sidechain": 0.0,
             "lookahead": 5.0,
             "mode": "Herm Duck",
-            "output-gain": 0.0,
+            "output-gain": -20.0,
             "oversampling": "None",
             "release": 5.0,
             "sidechain-preamp": 0.0,

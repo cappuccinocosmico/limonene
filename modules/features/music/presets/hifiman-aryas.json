@@ -4,7 +4,7 @@
         "equalizer#0": {
             "balance": 0.0,
             "bypass": false,
-            "input-gain": -19.4,
+            "input-gain": -0.0,
             "left": {
                 "band0": {
                     "frequency": 27.0,
@@ -275,7 +275,7 @@
             "link-to-sidechain": 0.0,
             "lookahead": 5.0,
             "mode": "Herm Duck",
-            "output-gain": 0.0,
+            "output-gain": -20.0,
             "oversampling": "None",
             "release": 5.0,
             "sidechain-preamp": 0.0,
