@@ -145,6 +145,12 @@
 
         # ── The one fortress line (ADR-037) ─────────────────────────
         fortress.applier.enable = true;
+        # BEGIN LLM GENERATED CODE CHANGE
+        # The runtime unit runs as this identity. gid 993 matches /media; 995
+        # is systemd-coredump, so the uid is pinned to a free one.
+        fortress.applier.runtimeUid = 990;
+        fortress.applier.runtimeGid = 993;
+        # END LLM GENERATED CODE CHANGE
       })
     ];
   };

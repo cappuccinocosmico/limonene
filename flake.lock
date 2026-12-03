@@ -187,15 +187,16 @@
         "system-manager": "system-manager"
       },
       "locked": {
-        "lastModified": 1794587175,
-        "narHash": "sha256-pOIoD9+2qp6scL7Dx3ScZQP+nr7p1YvSFZDCnXbXZ3g=",
-        "ref": "refs/heads/main",
-        "rev": "1bef9be265863928d301596454434e613bf7ad99",
-        "revCount": 372,
+        "lastModified": 1796303967,
+        "narHash": "sha256-TjgpTQbqM0Cg9DCnHYmWfBsrIXl6nYsRv4fnhp/BnCs=",
+        "ref": "replace-custom-wg-with-iroh",
+        "rev": "80e7da584c974446bdaed2e25d7ca4814285906f",
+        "revCount": 397,
         "type": "git",
         "url": "https://codeberg.org/proletariat/fortress"
       },
       "original": {
+        "ref": "replace-custom-wg-with-iroh",
         "type": "git",
         "url": "https://codeberg.org/proletariat/fortress"
       }
@@ -905,7 +906,7 @@
       },
       "locked": {
         "lastModified": 1796049335,
-        "narHash": "sha256-B/5L9LbNevQAe4id5CSQSfYuq2IA9PCvwzHt3Wwq75s=",
+        "narHash": "sha256-YBPRA8VFHwHDs0Gfmg6seLHHe/LK0zPUJeNhJuLEAdA=",
         "owner": "cappuccinocosmico",
         "repo": "Waybar",
         "rev": "e7371f2b3ba3cf62a6399644338807a493da83f4",

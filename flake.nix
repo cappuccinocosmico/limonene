@@ -98,7 +98,11 @@
     # (amon-sul, idol) import it; no other limonene module depends on
     # it.
     fortress = {
-      url = "git+https://codeberg.org/proletariat/fortress";
+      # BEGIN LLM GENERATED CODE CHANGE
+      # Track the runtime-migration branch until it merges: the applier host
+      # module now declares the runtime identity (ADR-058 §11).
+      url = "git+https://codeberg.org/proletariat/fortress?ref=replace-custom-wg-with-iroh";
+      # END LLM GENERATED CODE CHANGE
     };
   };
 }
