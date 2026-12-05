@@ -23,7 +23,10 @@
       lib,
       ...
     }: {
-      imports = [inputs.self.modules.homeManager.userCommon];
+      imports = [
+        inputs.self.modules.homeManager.userCommon
+        inputs.self.modules.homeManager.opencode-brad
+      ];
 
       home.packages = with pkgs; [
         dconf
