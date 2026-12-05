@@ -2,14 +2,8 @@
   flake.nixosConfigurations.idol = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
-      inputs.self.modules.nixos.base
-      inputs.self.modules.nixos.common
-      inputs.self.modules.nixos.general
-      inputs.home-manager.nixosModules.home-manager
-      {
-        home-manager.useUserPackages = true;
-        home-manager.useGlobalPkgs = true;
-      }
+      inputs.self.modules.nixos.linux-workstation
+      inputs.self.modules.nixos.initrd-ssh
       inputs.self.modules.nixos.users-nicole
       inputs.self.modules.nixos.sway
       inputs.self.modules.nixos.gaming
@@ -26,9 +20,6 @@
           (final: prev: {crane = inputs.fortress.inputs.crane;})
         ];
         # fortress.applier.enable = true;
-        # Local ingress listeners; firewall is a host fact (system-manager
-        # evaluates networking.* but cannot apply it).
-        networking.firewall.interfaces.wlp191s0.allowedTCPPorts = [80 443];
         # END LLM GENERATED CODE CHANGE
       }
       # inputs.hardware.nixosModules.common-cpu-amd
@@ -43,6 +34,12 @@
         home-manager.users.nicole.imports = [inputs.self.modules.homeManager.nicole-desktop];
 
         networking.hostName = "idol";
+        networking.firewall = {
+          enable = true;
+          # Web ingress is only needed on the Wi-Fi interface.
+          interfaces.wlp191s0.allowedTCPPorts = [80 443];
+        };
+        system.stateVersion = "25.05";
 
         systemd = {
           oomd = {

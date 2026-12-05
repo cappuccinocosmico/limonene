@@ -2,14 +2,8 @@
   flake.nixosConfigurations.vermissian = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
-      inputs.self.modules.nixos.base
-      inputs.self.modules.nixos.common
-      inputs.self.modules.nixos.general
-      inputs.home-manager.nixosModules.home-manager
-      {
-        home-manager.useUserPackages = true;
-        home-manager.useGlobalPkgs = true;
-      }
+      inputs.self.modules.nixos.linux-workstation
+      inputs.self.modules.nixos.initrd-ssh
       inputs.self.modules.nixos.users-nicole
       inputs.self.modules.nixos.sway
       inputs.self.modules.nixos.gaming
@@ -37,6 +31,8 @@
         home-manager.users.nicole.imports = [inputs.self.modules.homeManager.nicole-desktop];
 
         networking.hostName = "vermissian";
+        networking.firewall.enable = false;
+        system.stateVersion = "25.05";
 
         # Dedicated builder-only key: lets other machines' nix-daemons (root)
         # use this box as a remote builder by SSHing in as `nicole`, without

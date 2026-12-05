@@ -6,24 +6,6 @@
   }: let
     outputPreset = file: (builtins.fromJSON (builtins.readFile file)).output;
 
-    # EasyEffects identifies an autoload profile by the sink's node name and
-    # route description: {node.name}:{route.description}.json. The fallback
-    # preset below catches unknown outputs (Bluetooth, HDMI, ...).
-    autoloadProfile = {
-      device,
-      description,
-      profile,
-      preset,
-    }: let
-      json = pkgs.formats.json {};
-    in
-      json.generate "${device}:${profile}.json" {
-        device = device;
-        device-description = description;
-        device-profile = profile;
-        preset-name = preset;
-      };
-
     presets = {
       "AirPod Pro 3" = outputPreset ./presets/airpod-pro-3.json;
       "HD560S" = outputPreset ./presets/hd560s.json;
@@ -31,6 +13,90 @@
       "No Eq" = outputPreset ./presets/no-eq.json;
       "Salnotes Zero" = outputPreset ./presets/salnotes-zero.json;
       "Truthear Gates" = outputPreset ./presets/truthear-gates.json;
+    };
+
+    # EasyEffects matches autoload profiles on the exact sink node.name and
+    # profile description, which differ per machine (PCI paths, USB serials).
+    # Match on node.name + description instead and generate the profile files
+    # from whatever sinks actually exist. First match wins.
+    rules = [
+      {match = "AC200D"; preset = "HD560S";} # AB13X USB dongle
+      {match = "Framework_Audio_Expansion_Card"; preset = "HD560S";}
+      {match = "AirPod"; preset = "AirPod Pro 3";}
+      {match = "HDMI"; preset = "No Eq";}
+      {match = "Ryzen HD Audio Controller"; preset = "No Eq";} # on-board / S/PDIF
+      {match = "Speaker"; preset = "No Eq";}
+    ];
+
+    ruleCase = lib.concatMapStrings (rule: ''
+      *${lib.replaceStrings [" "] [""] rule.match}*) preset=${lib.escapeShellArg rule.preset} ;;
+    '') rules;
+
+    autoload = pkgs.writeShellApplication {
+      name = "easyeffects-autoload";
+      runtimeInputs = with pkgs; [
+        pulseaudio
+        jq
+        coreutils
+      ];
+      text = ''
+        set -euo pipefail
+
+        dir="''${EASYEFFECTS_AUTOLOAD_DIR:-$HOME/.local/share/easyeffects/autoload/output}"
+        mkdir -p "$dir"
+
+        preset_for() {
+          # Strip spaces so case patterns stay valid shell words.
+          case "''${1// /}''${2// /}" in
+            ${ruleCase}
+            *) preset="" ;;
+          esac
+          printf '%s' "$preset"
+        }
+
+        apply() {
+          local name desc profile preset
+
+          while IFS=$'\t' read -r name desc profile; do
+            [ -n "$name" ] || continue
+            preset=$(preset_for "$name" "$desc")
+            [ -n "$preset" ] || continue
+            jq -n --arg device "$name" --arg description "$desc" \
+              --arg profile "$profile" --arg preset "$preset" \
+              '{device: $device, "device-description": $description, "device-profile": $profile, "preset-name": $preset}' \
+              > "$dir/$name:$profile.json"
+          done < <(pactl -f json list sinks | jq -r '.[] | [.name, .description, .properties["device.profile.description"]] | @tsv')
+
+          # Apply to the current sink too, so this also fixes the preset at
+          # login instead of waiting for the next device event.
+          local current current_desc
+          current=$(pactl get-default-sink 2>/dev/null || true)
+          [ -n "$current" ] || return 0
+          current_desc=$(pactl -f json list sinks | jq -r --arg n "$current" '.[] | select(.name == $n) | .description')
+          preset=$(preset_for "$current" "$current_desc")
+          [ -n "$preset" ] || return 0
+          if [ "$(easyeffects -a output 2>/dev/null || true)" != "$preset" ]; then
+            easyeffects -l "$preset" >/dev/null 2>&1 || true
+          fi
+        }
+
+        # EasyEffects may still be starting; give it a moment so the first
+        # apply isn't lost.
+        for _ in $(seq 1 10); do
+          easyeffects -a output >/dev/null 2>&1 && break
+          sleep 1
+        done
+
+        apply
+        pactl subscribe | while IFS= read -r event; do
+          case "$event" in
+            *"on sink"* | *"on server"* | *"on card"*)
+              sleep 0.3
+              apply
+              ;;
+          esac
+        done
+      '';
     };
   in {
     services.easyeffects = {
@@ -47,23 +113,20 @@
       };
     };
 
-    # Internal speakers get the flat preset; the Framework Audio Expansion Card
-    # (where the wired headphones live) gets the Arya correction. A single
-    # analog output cannot tell different headphones apart, so switch those
-    # presets manually.
-    xdg.dataFile = {
-      "easyeffects/autoload/output/alsa_output.pci-0000_c1_00.6.HiFi__Speaker__sink:Speaker.json".source = autoloadProfile {
-        device = "alsa_output.pci-0000_c1_00.6.HiFi__Speaker__sink";
-        description = "Ryzen HD Audio Controller Speaker";
-        profile = "Speaker";
-        preset = "No Eq";
+    home.packages = [autoload];
+
+    systemd.user.services.easyeffects-autoload = {
+      Unit = {
+        Description = "Generate EasyEffects autoload profiles for connected sinks";
+        After = ["pipewire-pulse.service" "easyeffects.service"];
       };
-      "easyeffects/autoload/output/alsa_output.usb-Framework_Audio_Expansion_Card-00.analog-stereo:Analog Output.json".source = autoloadProfile {
-        device = "alsa_output.usb-Framework_Audio_Expansion_Card-00.analog-stereo";
-        description = "Audio Expansion Card Analog Stereo";
-        profile = "Analog Output";
-        preset = "HD560S";
+      Service = {
+        Type = "simple";
+        ExecStart = "${autoload}/bin/easyeffects-autoload";
+        Restart = "always";
+        RestartSec = "2s";
       };
+      Install.WantedBy = ["default.target"];
     };
 
     # EasyEffects treats a PipeWire core error (e.g. "unknown resource" while

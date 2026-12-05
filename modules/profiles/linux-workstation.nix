@@ -1,9 +1,5 @@
 {inputs, ...}: {
-  imports = [inputs.flake-parts.flakeModules.modules];
-
-  systems = ["x86_64-linux" "aarch64-darwin" "x86_64-darwin"];
-
-  flake.modules.nixos.base = {
+  flake.modules.nixos.linux-workstation = {
     inputs,
     config,
     pkgs,
@@ -53,10 +49,48 @@
       };
     };
     imports = with inputs.self.modules.nixos; [
+      workstation-behavior
       rustDev
       nixld
       inputs.nix-index-database.nixosModules.default
+      inputs.home-manager.nixosModules.home-manager
     ];
+    home-manager.useUserPackages = true;
+    home-manager.useGlobalPkgs = true;
+
+    hardware.bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+    };
+
+    hardware.graphics = {
+      enable = true;
+      enable32Bit = true;
+      package = pkgs.mesa;
+      package32 = pkgs.pkgsi686Linux.mesa;
+    };
+
+    boot.loader.systemd-boot.enable = true;
+    boot.loader.efi.canTouchEfiVariables = true;
+
+    i18n.defaultLocale = "en_US.UTF-8";
+    i18n.extraLocaleSettings = {
+      LC_ADDRESS = "en_US.UTF-8";
+      LC_IDENTIFICATION = "en_US.UTF-8";
+      LC_MEASUREMENT = "en_US.UTF-8";
+      LC_MONETARY = "en_US.UTF-8";
+      LC_NAME = "en_US.UTF-8";
+      LC_NUMERIC = "en_US.UTF-8";
+      LC_PAPER = "en_US.UTF-8";
+      LC_TELEPHONE = "en_US.UTF-8";
+      LC_TIME = "en_US.UTF-8";
+    };
+
+    services.xserver.xkb = {
+      layout = "us";
+      variant = "";
+    };
+
     environment.etc."nixos/limonene".source = ../..;
 
     programs.appimage = {
@@ -149,6 +183,7 @@
     # full-NixOS). Podman with the docker-compatible socket, since
     # docker + cgroupsv2 can't run a full NixOS guest. waydroid stays
     # off.
+    virtualisation.waydroid.enable = true;
     virtualisation.podman = {
       enable = true;
       dockerSocket.enable = true;
@@ -170,17 +205,6 @@
     boot.kernelPackages = pkgs.unstable.linuxPackages_latest;
 
     boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
-
-    networking.firewall = {
-      enable = false;
-      allowedTCPPorts = [80 443 8080 8443];
-      extraCommands = ''
-        iptables -A INPUT -p tcp --dport 22 -s 192.168.0.0/16 -j ACCEPT
-        iptables -A INPUT -p tcp --dport 22 -s 10.0.0.0/8 -j ACCEPT
-        iptables -A INPUT -p tcp --dport 22 -s 172.16.0.0/12 -j ACCEPT
-        iptables -A INPUT -p tcp --dport 22 -j DROP
-      '';
-    };
 
     # time.timeZone = "America/Los_Angeles";
     time.timeZone = "America/Denver";

@@ -2,14 +2,7 @@
   flake.nixosConfigurations.junkmage = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
-      inputs.self.modules.nixos.base
-      inputs.self.modules.nixos.common
-      inputs.self.modules.nixos.general
-      inputs.home-manager.nixosModules.home-manager
-      {
-        home-manager.useUserPackages = true;
-        home-manager.useGlobalPkgs = true;
-      }
+      inputs.self.modules.nixos.linux-workstation
       inputs.self.modules.nixos.users-nicole
       inputs.self.modules.nixos.sway
       inputs.self.modules.nixos.display-greetd
@@ -24,6 +17,8 @@
         # Prevent overheating on framework
         services.throttled.enable = true;
         networking.hostName = "junkmage";
+        networking.firewall.enable = false;
+        system.stateVersion = "25.05";
       }
     ];
     specialArgs = {inherit inputs;};
