@@ -75,6 +75,7 @@
       fractal # matrix
       element-desktop # Even more matrix
       cinny-desktop # Even Even More Matrix
+      dino # xmpp texting thing
       # Networking Stuff
       syncthing
       warp

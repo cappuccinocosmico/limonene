@@ -184,6 +184,9 @@
     # docker + cgroupsv2 can't run a full NixOS guest. waydroid stays
     # off.
     virtualisation.waydroid.enable = true;
+    # linuxPackages_latest (7.3.6) ships no legacy iptables tables, so the
+    # default iptables net script fails. The nftables build uses nf_tables.
+    virtualisation.waydroid.package = pkgs.waydroid-nftables;
     virtualisation.podman = {
       enable = true;
       dockerSocket.enable = true;
