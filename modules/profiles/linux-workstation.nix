@@ -205,7 +205,8 @@
     };
 
     hardware.enableAllFirmware = true;
-    boot.kernelPackages = pkgs.unstable.linuxPackages_latest;
+    # boot.kernelPackages = pkgs.unstable.linuxPackages_latest;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
 
     boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
 

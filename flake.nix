@@ -23,7 +23,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -80,29 +80,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # MeshCore LoRa client; nix-package branch adds a Linux package output
-    # (flutter.buildFlutterApplication) consumed by modules/features/meshcore.nix.
-    # No nixpkgs follows: the app's code needs a Flutter newer than 26.05's
-    # flutter341 (ReorderableListView.onReorderItem), so it builds against its
-    # own pinned nixpkgs-unstable (flutter 3.47.4).
     mesh-client = {
       url = "github:Colorado-Mesh/mesh-client";
     };
 
-    # The fortress home-server product, consumed as a
-    # module set (nixosModules.applier) plus its pkgs factory
-    # (lib.mkPkgs). Deliberately does NOT follow limonene's nixpkgs:
-    # the product pins nixos-unstable for its service versions
-    # (e.g. Jellyfin 12), and lib.mkPkgs carries the jellarr/crane
-    # build wiring the modules require. Only the baremetal boxes
-    # (amon-sul, idol) import it; no other limonene module depends on
-    # it.
     fortress = {
-      # BEGIN LLM GENERATED CODE CHANGE
-      # Track the runtime-migration branch until it merges: the applier host
-      # module now declares the runtime identity (ADR-058 §11).
       url = "git+https://codeberg.org/proletariat/fortress?ref=replace-custom-wg-with-iroh";
-      # END LLM GENERATED CODE CHANGE
     };
   };
 }
