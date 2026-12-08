@@ -13,6 +13,7 @@
       "No Eq" = outputPreset ./presets/no-eq.json;
       "Salnotes Zero" = outputPreset ./presets/salnotes-zero.json;
       "Truthear Gates" = outputPreset ./presets/truthear-gates.json;
+      "Satyr 4" = outputPreset ./presets/satyr-4.json;
     };
 
     # EasyEffects matches autoload profiles on the exact sink node.name and
