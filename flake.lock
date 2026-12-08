@@ -907,7 +907,7 @@
       },
       "locked": {
         "lastModified": 1796049335,
-        "narHash": "sha256-YBPRA8VFHwHDs0Gfmg6seLHHe/LK0zPUJeNhJuLEAdA=",
+        "narHash": "sha256-B/5L9LbNevQAe4id5CSQSfYuq2IA9PCvwzHt3Wwq75s=",
         "owner": "cappuccinocosmico",
         "repo": "Waybar",
         "rev": "e7371f2b3ba3cf62a6399644338807a493da83f4",
