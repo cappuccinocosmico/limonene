@@ -21,17 +21,37 @@
     # Match on node.name + description instead and generate the profile files
     # from whatever sinks actually exist. First match wins.
     rules = [
-      {match = "AC200D"; preset = "HD560S";} # AB13X USB dongle
-      {match = "Framework_Audio_Expansion_Card"; preset = "HD560S";}
-      {match = "AirPod"; preset = "AirPod Pro 3";}
-      {match = "HDMI"; preset = "No Eq";}
-      {match = "Ryzen HD Audio Controller"; preset = "No Eq";} # on-board / S/PDIF
-      {match = "Speaker"; preset = "No Eq";}
+      {
+        match = "AC200D";
+        preset = "Satyr 4";
+      } # AB13X USB dongle
+      {
+        match = "Framework_Audio_Expansion_Card";
+        preset = "Satyr 4";
+      }
+      {
+        match = "AirPod";
+        preset = "AirPod Pro 3";
+      }
+      {
+        match = "HDMI";
+        preset = "No Eq";
+      }
+      {
+        match = "Ryzen HD Audio Controller";
+        preset = "No Eq";
+      } # on-board / S/PDIF
+      {
+        match = "Speaker";
+        preset = "No Eq";
+      }
     ];
 
-    ruleCase = lib.concatMapStrings (rule: ''
-      *${lib.replaceStrings [" "] [""] rule.match}*) preset=${lib.escapeShellArg rule.preset} ;;
-    '') rules;
+    ruleCase =
+      lib.concatMapStrings (rule: ''
+        *${lib.replaceStrings [" "] [""] rule.match}*) preset=${lib.escapeShellArg rule.preset} ;;
+      '')
+      rules;
 
     autoload = pkgs.writeShellApplication {
       name = "easyeffects-autoload";
