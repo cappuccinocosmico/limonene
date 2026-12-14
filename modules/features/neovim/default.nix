@@ -17,6 +17,7 @@
 
     programs.nvf = {
       enable = true;
+      # viAlias = true; # This line isn't a valid option, but it is for programs.neovim.viAlias
       settings = import ./_config.nix {inherit lib config pkgs;};
     };
 

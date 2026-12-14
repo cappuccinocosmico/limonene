@@ -30,12 +30,12 @@
         pkgs,
         ...
       }: {
+        programs.fish.enable = true;
+        programs.comma.enable = true;
+        programs.nushell.enable = true;
+
         environment.systemPackages = with pkgs; [
-          git
-          fish
-          comma
           neovim
-          nushell
           btop
           micro
         ];
@@ -120,9 +120,6 @@
           ];
         };
         users.users.matthewkrumlauf.isNormalUser = true;
-
-        programs.fish.enable = true;
-        environment.systemPackages = with pkgs; [git fish];
 
         # ── Storage (hardware layer) ────────────────────────────────
         # The `tank` pool was formatted by the old fortress storage

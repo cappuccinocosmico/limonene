@@ -44,7 +44,7 @@
 in {
   vim = {
     # Basic configuration
-    viAlias = false;
+    viAlias = true;
     vimAlias = true;
 
     # Use system clipboard for yank/paste
