@@ -23,7 +23,6 @@
     specialArgs = {inherit inputs;};
     modules = [
       inputs.fortress.nixosModules.applier
-      # END LLM GENERATED CODE CHANGE
       ../../hardware/amon-sul.nix
       ({
         config,
@@ -31,6 +30,15 @@
         pkgs,
         ...
       }: {
+        environment.systemPackages = with pkgs; [
+          git
+          fish
+          comma
+          neovim
+          nushell
+          btop
+          micro
+        ];
         networking.hostName = "amon-sul";
         system.stateVersion = "24.11";
         time.timeZone = "America/Denver";
@@ -153,15 +161,14 @@
         # The pinned applier module marks /run/fortress as a required
         # ReadWritePaths entry; make it optional until the pin includes
         # the upstream fix.
-        systemd.services.fortress-applier.serviceConfig.ReadWritePaths =
-          inputs.fortress.inputs.nixpkgs.lib.mkForce [
-            "/run/systemd/system"
-            "-/run/fortress"
-            "/nix/var/nix/gcroots"
-            "-/etc/fortress"
-            "-/var/lib/fortress"
-            "-/var/cache/fortress"
-          ];
+        systemd.services.fortress-applier.serviceConfig.ReadWritePaths = inputs.fortress.inputs.nixpkgs.lib.mkForce [
+          "/run/systemd/system"
+          "-/run/fortress"
+          "/nix/var/nix/gcroots"
+          "-/etc/fortress"
+          "-/var/lib/fortress"
+          "-/var/cache/fortress"
+        ];
         # END LLM GENERATED CODE CHANGE
       })
     ];
