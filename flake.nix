@@ -84,8 +84,13 @@
       url = "github:Colorado-Mesh/mesh-client";
     };
 
+    # BEGIN LLM GENERATED CODE CHANGE
+    # Keep amon-sul on the OS nixpkgs it already runs while updating fortress.
+    nixpkgs-amon.url = "github:nixos/nixpkgs/e554fab72f81915600f3f449b786fd9af40439a5";
     fortress = {
-      url = "git+https://codeberg.org/proletariat/fortress?ref=replace-custom-wg-with-iroh";
+      url = "git+https://codeberg.org/proletariat/fortress?ref=llmg-get-it-working-locally-on-a-test-machine";
+      inputs.nixpkgs.follows = "nixpkgs-amon";
     };
+    # END LLM GENERATED CODE CHANGE
   };
 }
