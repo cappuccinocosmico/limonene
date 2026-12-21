@@ -15,11 +15,11 @@
             "balance": 0.0,
             "bypass": false,
             "decramp": "Off",
-            "input-gain": -3.9,
+            "input-gain": -5,
             "left": {
                 "band0": {
                     "frequency": 20.0,
-                    "gain": 3.0,
+                    "gain": 2.5,
                     "mode": "APO (DR)",
                     "mute": false,
                     "q": 1.5,
@@ -29,7 +29,7 @@
                     "width": 4.0
                 },
                 "band1": {
-                    "frequency": 110.0,
+                    "frequency": 130.0,
                     "gain": -1.5,
                     "mode": "APO (DR)",
                     "mute": false,
@@ -40,8 +40,8 @@
                     "width": 4.0
                 },
                 "band2": {
-                    "frequency": 1500.0,
-                    "gain": -2.0,
+                    "frequency": 1400.0,
+                    "gain": -1,
                     "mode": "APO (DR)",
                     "mute": false,
                     "q": 1.0,
@@ -51,7 +51,7 @@
                     "width": 4.0
                 },
                 "band3": {
-                    "frequency": 5000.0,
+                    "frequency": 3000.0,
                     "gain": 1.0,
                     "mode": "APO (DR)",
                     "mute": false,
@@ -62,6 +62,17 @@
                     "width": 4.0
                 },
                 "band4": {
+                    "frequency": 5000.0,
+                    "gain": 1.0,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 1.0,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band5": {
                     "frequency": 10000.0,
                     "gain": 1.0,
                     "mode": "APO (DR)",

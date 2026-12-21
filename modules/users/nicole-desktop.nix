@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.homeManager.nicole-desktop = { config, ... }: {
+  flake.modules.homeManager.nicole-desktop = {lib, pkgs, ...}: {
     imports = [
       inputs.self.modules.homeManager.nicoleSway
       inputs.self.modules.homeManager.wallust
@@ -13,6 +13,13 @@
       inputs.self.modules.homeManager.olympus
       inputs.self.modules.homeManager.meshcore
     ];
+
+    xdg.desktopEntries.cheogram = {
+      name = "Cheogram";
+      comment = "Phone calls, SMS, and MMS via JMP";
+      exec = "${lib.getExe' pkgs.ungoogled-chromium "chromium"} --app=https://app.cheogram.com/";
+      categories = ["Network" "Telephony"];
+    };
 
     home.sessionVariables.TERMINAL = "kitty";
   };

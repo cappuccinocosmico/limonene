@@ -17,9 +17,9 @@
     };
 
     # EasyEffects matches autoload profiles on the exact sink node.name and
-    # profile description, which differ per machine (PCI paths, USB serials).
-    # Match on node.name + description instead and generate the profile files
-    # from whatever sinks actually exist. First match wins.
+    # device route description, which differ per machine (PCI paths, USB
+    # serials). Match on node.name + description instead and generate the
+    # profile files from whatever sinks actually exist. First match wins.
     rules = [
       {
         match = "AC200D";
@@ -63,6 +63,11 @@
       text = ''
         set -euo pipefail
 
+        # The CLI still initializes Qt even when talking to the running
+        # instance; without this it aborts on the missing xcb plugin and each
+        # crash re-triggers this loop.
+        export QT_QPA_PLATFORM=offscreen
+
         dir="''${EASYEFFECTS_AUTOLOAD_DIR:-$HOME/.local/share/easyeffects/autoload/output}"
         mkdir -p "$dir"
 
@@ -86,7 +91,7 @@
               --arg profile "$profile" --arg preset "$preset" \
               '{device: $device, "device-description": $description, "device-profile": $profile, "preset-name": $preset}' \
               > "$dir/$name:$profile.json"
-          done < <(pactl -f json list sinks | jq -r '.[] | [.name, .description, .properties["device.profile.description"]] | @tsv')
+          done < <(pactl -f json list sinks | jq -r '.[] | . as $s | ([.ports[]? | select(.name == ($s.active_port // "")) | .description][0] // "") as $p | [$s.name, $s.description, $p] | @tsv')
 
           # Apply to the current sink too, so this also fixes the preset at
           # login instead of waiting for the next device event.
